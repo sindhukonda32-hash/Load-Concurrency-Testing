@@ -54,6 +54,7 @@ def run_with_db_retry(operation, attempts=DB_RETRY_ATTEMPTS):
             return result
         except Exception as error:
             db.rollback()
+            print("DATABASE ERROR:", error)
             last_error = error
 
             if not is_reconnectable_error(error) or attempt == attempts:

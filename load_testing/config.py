@@ -1,0 +1,4 @@
+HOST = "http://127.0.0.1:8000"
+
+USERS = 10
+SPAWN_RATE = 2
