@@ -276,3 +276,22 @@ DATABASE_URL = "sqlite:///./interview.db"
 * ✔ Transaction rollback support
 * ✔ API endpoints for complete data flow
 * ✔ Ready for frontend, voice module, and reporting integration
+## Load & Concurrency Testing
+
+Performed load testing using Locust.
+
+### Test Scenarios
+
+10 → 50 → 100 → 150 → 200 → 300 → 400 → 500 → 600 → 700 → 800 users
+
+### Findings
+
+- Stable up to 700 users
+- Breakpoint observed at 800 users
+- PostgreSQL active connections: 8/100
+- Deadlocks: 0
+- Waiting locks: 0
+
+Detailed analysis available in:
+
+load_testing/performance_report.md
